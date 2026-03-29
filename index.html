@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泰拉瑞亚 - 天顶剑合成指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #D0BCFF;
+            --on-primary: #381E72;
+            --primary-container: #4F378B;
+            --on-primary-container: #EADDFF;
+            --secondary: #CCC2DC;
+            --on-secondary: #332D41;
+            --secondary-container: #4A4458;
+            --on-secondary-container: #E8DEF8;
+            --tertiary: #EFB8C8;
+            --on-tertiary: #492532;
+            --tertiary-container: #633B48;
+            --on-tertiary-container: #FFD8E4;
+            --surface: #141218;
+            --surface-variant: #49454F;
+            --on-surface: #E6E0E9;
+            --on-surface-variant: #CAC4D0;
+            --outline: #938F99;
+            --outline-variant: #49454F;
+            --surface-container: #211F26;
+            --surface-container-high: #2B2930;
+            --surface-container-highest: #36343B;
+            --phase-pre: #4CAF50;
+            --phase-hardmode: #FF9800;
+            --phase-plantera: #F44336;
+            --phase-golem: #9C27B0;
+            --phase-moonlord: #2196F3;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--surface);
+            color: var(--on-surface);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--surface-container);
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--surface-variant);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--tertiary));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary-container);
+            color: var(--on-primary-container);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Phase Sections */
+        .phase {
+            margin: 16px;
+            background-color: var(--surface-container);
+            border-radius: 16px;
+            overflow: hidden;
+            border-left: 4px solid;
+        }
+
+        .phase.pre { border-color: var(--phase-pre); }
+        .phase.hardmode { border-color: var(--phase-hardmode); }
+        .phase.plantera { border-color: var(--phase-plantera); }
+        .phase.golem { border-color: var(--phase-golem); }
+        .phase.moonlord { border-color: var(--phase-moonlord); }
+
+        .phase-header {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--outline-variant);
+        }
+
+        .phase-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .phase.pre .phase-icon { background-color: var(--phase-pre); }
+        .phase.hardmode .phase-icon { background-color: var(--phase-hardmode); }
+        .phase.plantera .phase-icon { background-color: var(--phase-plantera); }
+        .phase.golem .phase-icon { background-color: var(--phase-golem); }
+        .phase.moonlord .phase-icon { background-color: var(--phase-moonlord); }
+
+        .phase-title {
+            flex: 1;
+        }
+
+        .phase-name {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .phase-sub {
+            font-size: 13px;
+            color: var(--on-surface-variant);
+        }
+
+        .phase-status {
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: var(--secondary-container);
+            color: var(--on-secondary-container);
+        }
+
+        .phase-status.done {
+            background-color: var(--tertiary-container);
+            color: var(--on-tertiary-container);
+        }
+
+        .phase-content {
+            padding: 16px;
+        }
+
+        /* Item List */
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-card {
+            background-color: var(--surface-container-high);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .item-card:hover {
+            background-color: var(--surface-container-highest);
+        }
+
+        .item-card.obtained {
+            border-color: var(--tertiary);
+            background-color: rgba(239, 184, 200, 0.1);
+        }
+
+        .item-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background-color: var(--primary-container);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .item-card.obtained .item-icon {
+            background-color: var(--tertiary);
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .item-id {
+            font-size: 11px;
+            color: var(--on-surface-variant);
+            font-family: monospace;
+            background-color: var(--surface-container);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .item-brief {
+            font-size: 13px;
+            color: var(--on-surface-variant);
+        }
+
+        .item-check {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--tertiary);
+            color: var(--on-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s;
+        }
+
+        .item-card.obtained .item-check {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Intermediate Items */
+        .intermediate {
+            background-color: var(--secondary-container);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .intermediate:hover {
+            background-color: var(--surface-variant);
+        }
+
+        .intermediate-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--on-secondary-container);
+            margin-bottom: 6px;
+        }
+
+        .intermediate-desc {
+            font-size: 13px;
+            color: var(--on-secondary-container);
+            opacity: 0.8;
+        }
+
+        .intermediate.special {
+            background-color: var(--primary-container);
+        }
+
+        .intermediate.special .intermediate-name,
+        .intermediate.special .intermediate-desc {
+            color: var(--on-primary-container);
+        }
+
+        .arrow {
+            text-align: center;
+            padding: 8px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: var(--surface-container-high);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .info-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .info-text {
+            font-size: 13px;
+            color: var(--on-surface-variant);
+            line-height: 1.6;
+        }
+
+        /* Final Card */
+        .final-card {
+            margin: 16px;
+            background: linear-gradient(135deg, var(--primary-container), var(--tertiary-container));
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        .final-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .final-title {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .final-subtitle {
+            font-size: 14px;
+            color: var(--on-surface-variant);
+            margin-bottom: 20px;
+        }
+
+        .final-recipe {
+            background-color: rgba(0,0,0,0.25);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .recipe-title {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .recipe-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .recipe-item {
+            background-color: var(--surface-container);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            color: var(--on-surface-variant);
+        }
+
+        .recipe-item.obtained {
+            background-color: var(--tertiary);
+            color: var(--on-tertiary);
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stat {
+            background-color: var(--surface-container);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            margin-top: 4px;
+        }
+
+        .completion {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            background-color: var(--tertiary-container);
+            border-radius: 12px;
+            color: var(--on-tertiary-container);
+        }
+
+        .completion.show {
+            display: block;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background-color: var(--surface-container-high);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 24px;
+            text-align: center;
+            background-color: var(--primary-container);
+            position: relative;
+        }
+
+        .modal-icon {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--on-primary-container);
+        }
+
+        .modal-id {
+            font-size: 14px;
+            color: var(--on-primary-container);
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--on-surface);
+        }
+
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: var(--surface-container);
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            color: var(--on-surface-variant);
+        }
+
+        .wiki-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--secondary-container);
+            color: var(--on-secondary-container);
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .wiki-link:hover {
+            opacity: 0.8;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            padding: 0 24px 24px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .modal-btn:hover {
+            opacity: 0.8;
+        }
+
+        .modal-btn.secondary {
+            background-color: var(--surface-variant);
+            color: var(--on-surface);
+        }
+
+        .modal-btn.primary {
+            background-color: var(--tertiary);
+            color: var(--on-tertiary);
+        }
+
+        .modal-btn.wiki {
+            background-color: var(--secondary-container);
+            color: var(--on-secondary-container);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Edit Panel */
+        .edit-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--surface);
+            z-index: 300;
+            display: none;
+            flex-direction: column;
+        }
+
+        .edit-panel.show {
+            display: flex;
+        }
+
+        .edit-header {
+            background-color: var(--surface-container);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .edit-title {
+            flex: 1;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .edit-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--surface-variant);
+            border: none;
+            color: var(--on-surface);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .edit-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .edit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background-color: var(--surface-container);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .edit-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--primary-container);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .edit-item-info {
+            flex: 1;
+        }
+
+        .edit-item-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .edit-item-meta {
+            font-size: 12px;
+            color: var(--on-surface-variant);
+        }
+
+        .edit-checkbox {
+            width: 24px;
+            height: 24px;
+            accent-color: var(--tertiary);
+            cursor: pointer;
+        }
+
+        .edit-actions {
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid var(--outline-variant);
+        }
+
+        .edit-btn-action {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .edit-btn-action.clear {
+            background-color: var(--surface-variant);
+            color: var(--on-surface);
+        }
+
+        .edit-btn-action.save {
+            background-color: var(--primary);
+            color: var(--on-primary);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--surface-container-highest);
+            color: var(--on-surface);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 400;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>⚔️ 天顶剑合成指南</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-bar" style="width: 0%">0%</div>
+        </div>
+        <button class="edit-btn" onclick="openEdit()">✏️ 编辑</button>
+    </div>
+
+    <!-- Phase 1: Pre-Hardmode -->
+    <div class="phase pre">
+        <div class="phase-header">
+            <div class="phase-icon">🔥</div>
+            <div class="phase-title">
+                <div class="phase-name">第一阶段：肉山前</div>
+                <div class="phase-sub">Pre-Hardmode</div>
+            </div>
+            <div class="phase-status" id="status-1">0/6</div>
+        </div>
+        <div class="phase-content">
+            <div class="item-list" id="list-1"></div>
+        </div>
+    </div>
+
+    <!-- Phase 2: Hardmode -->
+    <div class="phase hardmode">
+        <div class="phase-header">
+            <div class="phase-icon">⚡</div>
+            <div class="phase-title">
+                <div class="phase-name">第二阶段：肉山后</div>
+                <div class="phase-sub">Hardmode</div>
+            </div>
+            <div class="phase-status" id="status-2">0/3</div>
+        </div>
+        <div class="phase-content">
+            <div class="item-list" id="list-2"></div>
+        </div>
+    </div>
+
+    <!-- Phase 3: Post-Plantera -->
+    <div class="phase plantera">
+        <div class="phase-header">
+            <div class="phase-icon">🌺</div>
+            <div class="phase-title">
+                <div class="phase-name">第三阶段：世纪之花后</div>
+                <div class="phase-sub">Post-Plantera</div>
+            </div>
+            <div class="phase-status" id="status-3">0/3</div>
+        </div>
+        <div class="phase-content">
+            <div class="item-list" id="list-3"></div>
+        </div>
+    </div>
+
+    <!-- Phase 4: Post-Golem -->
+    <div class="phase golem">
+        <div class="phase-header">
+            <div class="phase-icon">🗿</div>
+            <div class="phase-title">
+                <div class="phase-name">第四阶段：石巨人后</div>
+                <div class="phase-sub">Post-Golem</div>
+            </div>
+            <div class="phase-status" id="status-4">解锁</div>
+        </div>
+        <div class="phase-content">
+            <div class="info-box">
+                <div class="info-title">✅ 石巨人后解锁</div>
+                <div class="info-text">火星暴乱稳定触发 | 地牢邪教徒出现<br>如未拿到波涌之刃，去地表等火星探测器</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 5: Moon Lord -->
+    <div class="phase moonlord">
+        <div class="phase-header">
+            <div class="phase-icon">🌙</div>
+            <div class="phase-title">
+                <div class="phase-name">第五阶段：月亮领主</div>
+                <div class="phase-sub">Moon Lord</div>
+            </div>
+            <div class="phase-status" id="status-5">0/2</div>
+        </div>
+        <div class="phase-content">
+            <div class="info-box" style="margin-bottom: 12px;">
+                <div class="info-title">🎯 流程：地牢邪教徒 → 四柱 → 月亮领主</div>
+            </div>
+            <div class="item-list" id="list-5"></div>
+        </div>
+    </div>
+
+    <!-- Final -->
+<div class="final-card">
+  <img class="final-icon" src="https://terraria.wiki.gg/images/Zenith.png?6d467f" alt="天顶剑">
+  <div class="final-title">天顶剑</div>
+  <div class="final-subtitle">Zenith | ID: 4956</div>
+</div>
+
+        
+        <div class="final-recipe">
+            <div class="recipe-title">合成材料</div>
+            <div class="recipe-items" id="recipe-list"></div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">190</div>
+                <div class="stat-label">基础伤害</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">剑气覆盖</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">9</div>
+                <div class="stat-label">同时召唤</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">S+</div>
+                <div class="stat-label">综合评级</div>
+            </div>
+        </div>
+        
+        <div class="completion" id="completion">
+            <div style="font-size: 24px; margin-bottom: 8px;">🎉</div>
+            <div style="font-weight: 700; margin-bottom: 4px;">恭喜毕业！</div>
+            <div style="font-size: 13px; opacity: 0.9;">前往秘银砧/山铜砧合成天顶剑</div>
+        </div>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div class="modal-overlay" id="detail-modal" onclick="closeDetail(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon" id="detail-icon">⭐</div>
+                <div class="modal-title" id="detail-name">物品名称</div>
+                <div class="modal-id" id="detail-id">ID: 0</div>
+            </div>
+            <div class="modal-body">
+                <div class="detail-section">
+                    <div class="detail-label">类型</div>
+                    <div class="detail-tags" id="detail-tags"></div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">获取方式</div>
+                    <div class="detail-content" id="detail-source"></div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">用途</div>
+                    <div class="detail-content" id="detail-usage"></div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn secondary" onclick="closeDetail()">关闭</button>
+                <button class="modal-btn wiki" onclick="openWiki()">
+                    <span>📖</span>
+                    <span>查看 Wiki</span>
+                </button>
+                <button class="modal-btn primary" id="detail-toggle" onclick="toggleFromDetail()">标记获得</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Panel -->
+    <div class="edit-panel" id="edit-panel">
+        <div class="edit-header">
+            <button class="edit-close" onclick="closeEdit()">✕</button>
+            <div class="edit-title">编辑进度</div>
+        </div>
+        <div class="edit-content" id="edit-content"></div>
+        <div class="edit-actions">
+            <button class="edit-btn-action clear" onclick="clearAll()">清空</button>
+            <button class="edit-btn-action save" onclick="saveEdit()">保存</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">操作成功</div>
+
+    <script>
+        // All items data with wiki links
+        const items = [
+            // Phase 1: Pre-Hardmode (6 items)
+            { 
+                id: 65, 
+                name: '星怒', 
+                phase: 1, 
+                icon: '⭐', 
+                type: ['武器', '剑'],
+                brief: '空岛天域箱', 
+                source: '在漂浮岛（空岛）的天域箱中找到，或通过钓鱼获得的天空匣开出。漂浮岛位于世界顶部，需要搭建高塔或使用重力药水到达。',
+                usage: '前期强力武器，攻击时召唤落星造成额外伤害。是天顶剑合成材料之一。',
+                wiki: 'Starfury'
+            },
+            { 
+                id: 2887, 
+                name: '养蜂人', 
+                phase: 1, 
+                icon: '🐝', 
+                type: ['武器', '剑'],
+                brief: '蜂后 25%掉率', 
+                source: '击败地下丛林的Boss【蜂后】有25%概率掉落。蜂后通过破坏蜂巢中的幼虫或使用憎恶之蜂召唤。',
+                usage: '击中敌人时释放蜜蜂自动攻击附近目标。是天顶剑合成材料之一。',
+                wiki: 'The_Bee%27s_Knees'
+            },
+            { 
+                id: 989, 
+                name: '附魔剑', 
+                phase: 1, 
+                icon: '🗡️', 
+                type: ['武器', '剑'],
+                brief: '地下剑冢', 
+                source: '在地下找到附魔剑冢（一个小隧道尽头有石头插着剑的造型），用炸弹炸开或用镐子挖掘。有概率是真·附魔剑或Arkhalis。',
+                usage: '发射剑气攻击敌人。是天顶剑合成材料之一。',
+                wiki: 'Enchanted_Sword'
+            },
+            { 
+                id: 155, 
+                name: '村正大刀', 
+                phase: 1, 
+                icon: '🗡️', 
+                type: ['武器', '剑', '材料'],
+                brief: '地牢金箱', 
+                source: '击败骷髅王后进入地牢，在地牢的金色宝箱或金锁箱中找到。不是必出，可能需要探索多个世界。',
+                usage: '攻速极快的剑，是合成永夜之刃的四种材料剑之一。',
+                wiki: 'Muramasa'
+            },
+            { 
+                id: 190, 
+                name: '草剑', 
+                phase: 1, 
+                icon: '🌿', 
+                type: ['武器', '剑', '材料'],
+                brief: '丛林材料制作', 
+                source: '在铁砧/铅砧用丛林孢子×12 + 毒刺×12合成。丛林孢子在地下丛林发光处采集，毒刺由黄蜂和尖刺丛林史莱姆掉落。',
+                usage: '有几率造成中毒效果。是合成永夜之刃的四种材料剑之一。',
+                wiki: 'Blade_of_Grass'
+            },
+            { 
+                id: 121, 
+                name: '炽焰巨剑', 
+                phase: 1, 
+                icon: '🔥', 
+                type: ['武器', '剑', '材料'],
+                brief: '狱石锭制作', 
+                source: '在地狱熔炉用狱石锭×20合成。狱石在地狱熔岩旁挖掘，需要黑曜石（水+熔岩）在地狱熔炉冶炼成锭。',
+                usage: '造成灼烧效果。是合成永夜之刃的四种材料剑之一。',
+                wiki: 'Fiery_Greatsword'
+            },
+            { 
+                id: 46, 
+                name: '魔光剑', 
+                phase: 1, 
+                icon: '⚔️', 
+                type: ['武器', '剑', '材料'],
+                brief: '腐化世界专属', 
+                source: '腐化世界专属，在铁砧用魔矿锭×10合成。魔矿由击败世界吞噬怪或地下腐化区挖掘获得。',
+                usage: '是合成永夜之刃的四种材料剑之一（腐化世界）。猩红世界对应血腥屠刀。',
+                wiki: 'Light%27s_Bane'
+            },
+            { 
+                id: 795, 
+                name: '血腥屠刀', 
+                phase: 1, 
+                icon: '🩸', 
+                type: ['武器', '剑', '材料'],
+                brief: '猩红世界专属', 
+                source: '猩红世界专属，在铁砧用猩红矿锭×10合成。猩红矿由击败克苏鲁之脑或地下猩红区挖掘获得。',
+                usage: '是合成永夜之刃的四种材料剑之一（猩红世界）。腐化世界对应魔光剑。',
+                wiki: 'Blood_Butcherer'
+            },
+
+            // Phase 2: Hardmode (3 items)
+            { 
+                id: 132, 
+                name: '永夜之刃', 
+                phase: 2, 
+                icon: '🌙', 
+                type: ['武器', '剑', '材料'],
+                brief: '四剑合一', 
+                source: '在恶魔/猩红祭坛用村正大刀 + 草剑 + 炽焰巨剑 + 魔光剑（或血腥屠刀）合成。是肉山前最强剑。',
+                usage: '伤害42，大范围攻击。可升级为真·永夜之刃，最终成为泰拉刃。',
+                wiki: 'Night%27s_Edge'
+            },
+            { 
+                id: 675, 
+                name: '真·永夜之刃', 
+                phase: 2, 
+                icon: '🌑', 
+                type: ['武器', '剑', '材料'],
+                brief: '日食材料升级', 
+                source: '在秘银砧/山铜砧用永夜之刃 + 断裂英雄剑合成。断裂英雄剑在日食事件由蛾怪掉落。',
+                usage: '伤害提升到90+，发射绿色剑气。是合成泰拉刃的材料之一。',
+                wiki: 'True_Night%27s_Edge'
+            },
+            { 
+                id: 674, 
+                name: '真·胜利与誓约之剑', 
+                phase: 2, 
+                icon: '⚔️', 
+                type: ['武器', '剑', '材料'],
+                brief: '神圣之地材料', 
+                source: '在秘银砧/山铜砧用胜利与誓约之剑 + 断裂英雄剑合成。胜利与誓约之剑由神圣之地地表刷怪掉落材料制作。',
+                usage: '伤害高，发射粉色剑气。是合成泰拉刃的材料之一。',
+                wiki: 'True_Excalibur'
+            },
+            { 
+                id: 757, 
+                name: '泰拉刃', 
+                phase: 2, 
+                icon: '⚔️', 
+                type: ['武器', '剑', '材料'],
+                brief: '三剑合一', 
+                source: '在秘银砧/山铜砧用真·永夜之刃 + 真·胜利与誓约之剑 + 断裂英雄剑合成。需要击败机械Boss进入Hardmode后期。',
+                usage: '伤害95，发射穿透剑气。肉山后最强剑之一，也是天顶剑核心材料。',
+                wiki: 'Terra_Blade'
+            },
+
+            // Phase 3: Post-Plantera (3 items)
+            { 
+                id: 3018, 
+                name: '种子弯刀', 
+                phase: 3, 
+                icon: '🌱', 
+                type: ['武器', '剑'],
+                brief: '世纪之花掉落', 
+                source: '击败地下丛林Boss【世纪之花】直接掉落。世纪之花通过破坏丛林神庙附近的粉色球茎召唤。',
+                usage: '发射弹跳的种子弹追踪敌人。是天顶剑合成材料之一。',
+                wiki: 'Seedler'
+            },
+            { 
+                id: 1826, 
+                name: '无头骑士剑', 
+                phase: 3, 
+                icon: '💀', 
+                type: ['武器', '剑'],
+                brief: '南瓜月事件', 
+                source: '南瓜月事件（夜晚使用南瓜月勋章召唤）中，第15波后击败Boss【南瓜王】有概率掉落。',
+                usage: '击中敌人时召唤南瓜头自动攻击。是天顶剑合成材料之一。',
+                wiki: 'The_Horseman%27s_Blade'
+            },
+            { 
+                id: 2880, 
+                name: '波涌之刃', 
+                phase: 3, 
+                icon: '🌊', 
+                type: ['武器', '剑'],
+                brief: '火星暴乱事件', 
+                source: '石巨人后，等待地表出现火星探测器，被扫描后触发火星暴乱事件，击败火星飞碟有概率掉落。',
+                usage: '发射传送门追击敌人，自动寻敌。是天顶剑合成材料之一。',
+                wiki: 'Influx_Waver'
+            },
+
+            // Phase 5: Moon Lord (2 items)
+            { 
+                id: 3063, 
+                name: '彩虹猫之刃', 
+                phase: 5, 
+                icon: '🐱', 
+                type: ['武器', '剑'],
+                brief: '月亮领主掉落', 
+                source: '击败最终Boss【月亮领主】有概率掉落。月亮领主在击败四柱后自动出现。',
+                usage: '伤害200，发射彩虹猫弹幕追踪穿透。游戏最强单剑，天顶剑材料之一。',
+                wiki: 'Meowmere'
+            },
+            { 
+                id: 3065, 
+                name: '狂星之怒', 
+                phase: 5, 
+                icon: '☄️', 
+                type: ['武器', '剑'],
+                brief: '月亮领主掉落', 
+                source: '击败最终Boss【月亮领主】有概率掉落。与彩虹猫之刃同为月亮领主专属掉落。',
+                usage: '召唤落星轰击，范围伤害极高。天顶剑材料之一。',
+                wiki: 'Star_Wrath'
+            },
+
+            // Final
+            { 
+                id: 4956, 
+                name: '天顶剑', 
+                phase: 0, 
+                icon: '👑', 
+                type: ['武器', '剑', '毕业'],
+                brief: '九剑合一', 
+                source: '在秘银砧/山铜砧用泰拉刃 + 彩虹猫之刃 + 狂星之怒 + 波涌之刃 + 无头骑士剑 + 种子弯刀 + 星怒 + 养蜂人 + 附魔剑合成。',
+                usage: '伤害190，同时召唤9把剑旋转攻击，全屏覆盖。游戏终极武器，最高DPS。',
+                wiki: 'Zenith'
+            }
+        ];
+
+        const recipeItems = [
+            { id: 757, name: '泰拉刃' },
+            { id: 3063, name: '彩虹猫之刃' },
+            { id: 3065, name: '狂星之怒' },
+            { id: 2880, name: '波涌之刃' },
+            { id: 1826, name: '无头骑士剑' },
+            { id: 3018, name: '种子弯刀' },
+            { id: 65, name: '星怒' },
+            { id: 2887, name: '养蜂人' },
+            { id: 989, name: '附魔剑' }
+        ];
+
+        let obtained = JSON.parse(localStorage.getItem('zenithAllProgress')) || [];
+        let currentItem = null;
+        let tempObtained = [];
+
+        function init() {
+            renderAllItems();
+            updateUI();
+            renderRecipe();
+        }
+
+        function renderAllItems() {
+            // Phase 1: 6 items (exclude world-specific)
+            const list1 = document.getElementById('list-1');
+            const phase1Items = items.filter(i => i.phase === 1 && i.id !== 795); // Exclude Blood Butcherer by default
+            list1.innerHTML = phase1Items.map(i => createItemHTML(i)).join('');
+
+            // Phase 2: 3 main items
+            const list2 = document.getElementById('list-2');
+            const phase2Items = items.filter(i => i.phase === 2 && [132, 675, 674, 757].includes(i.id));
+            list2.innerHTML = phase2Items.map(i => createItemHTML(i)).join('');
+
+            // Phase 3: 3 items
+            const list3 = document.getElementById('list-3');
+            const phase3Items = items.filter(i => i.phase === 3);
+            list3.innerHTML = phase3Items.map(i => createItemHTML(i)).join('');
+
+            // Phase 5: 2 items
+            const list5 = document.getElementById('list-5');
+            const phase5Items = items.filter(i => i.phase === 5);
+            list5.innerHTML = phase5Items.map(i => createItemHTML(i)).join('');
+        }
+
+        function createItemHTML(item) {
+            const isObtained = obtained.includes(item.id);
+            return `
+                <div class="item-card ${isObtained ? 'obtained' : ''}" onclick="openDetail(${item.id})">
+                    <div class="item-icon">${item.icon}</div>
+                    <div class="item-info">
+                        <div class="item-name">
+                            ${item.name}
+                            <span class="item-id">ID: ${item.id}</span>
+                        </div>
+                        <div class="item-brief">${item.brief}</div>
+                    </div>
+                    <div class="item-check">✓</div>
+                </div>
+            `;
+        }
+
+        function openDetail(id) {
+            currentItem = items.find(i => i.id === id);
+            if (!currentItem) return;
+
+            document.getElementById('detail-icon').textContent = currentItem.icon;
+            document.getElementById('detail-name').textContent = currentItem.name;
+            document.getElementById('detail-id').textContent = `ID: ${currentItem.id}`;
+
+            // Tags
+            const tagsContainer = document.getElementById('detail-tags');
+            tagsContainer.innerHTML = currentItem.type.map(t => `<span class="tag">${t}</span>`).join('');
+
+            // Source & Usage
+            document.getElementById('detail-source').textContent = currentItem.source;
+            document.getElementById('detail-usage').textContent = currentItem.usage;
+
+            // Toggle button
+            const btn = document.getElementById('detail-toggle');
+            const isObtained = obtained.includes(id);
+            btn.textContent = isObtained ? '标记为未获得' : '标记为已获得';
+            btn.style.backgroundColor = isObtained ? 'var(--surface-variant)' : 'var(--tertiary)';
+            btn.style.color = isObtained ? 'var(--on-surface)' : 'var(--on-tertiary)';
+
+            document.getElementById('detail-modal').classList.add('show');
+        }
+
+        function closeDetail(e) {
+            if (!e || e.target.id === 'detail-modal') {
+                document.getElementById('detail-modal').classList.remove('show');
+                currentItem = null;
+            }
+        }
+
+        function toggleFromDetail() {
+            if (!currentItem) return;
+            toggleItem(currentItem.id);
+        }
+
+        function toggleItem(id) {
+            const item = items.find(i => i.id === id);
+            if (obtained.includes(id)) {
+                obtained = obtained.filter(i => i !== id);
+                showToast(`已移除 ${item.name}`);
+            } else {
+                obtained.push(id);
+                showToast(`已获得 ${item.name}`);
+            }
+            localStorage.setItem('zenithAllProgress', JSON.stringify(obtained));
+            updateUI();
+            renderRecipe();
+            closeDetail();
+        }
+
+        function openWiki() {
+            if (!currentItem) return;
+            const url = `https://terraria.wiki.gg/wiki/${currentItem.wiki}`;
+            window.open(url, '_blank');
+        }
+
+        function openEdit() {
+            tempObtained = [...obtained];
+            const content = document.getElementById('edit-content');
+            
+            // All craftable items
+            const craftableItems = items.filter(i => i.id !== 4956); // Exclude Zenith itself
+            
+            content.innerHTML = craftableItems.map(i => {
+                const isChecked = tempObtained.includes(i.id);
+                return `
+                    <div class="edit-item">
+                        <div class="edit-item-icon">${i.icon}</div>
+                        <div class="edit-item-info">
+                            <div class="edit-item-name">${i.name}</div>
+                            <div class="edit-item-meta">ID: ${i.id} · ${i.brief}</div>
+                        </div>
+                        <input type="checkbox" class="edit-checkbox" 
+                               ${isChecked ? 'checked' : ''} 
+                               onchange="toggleEdit(${i.id}, this.checked)">
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('edit-panel').classList.add('show');
+        }
+
+        function toggleEdit(id, checked) {
+            if (checked) {
+                if (!tempObtained.includes(id)) tempObtained.push(id);
+            } else {
+                tempObtained = tempObtained.filter(i => i !== id);
+            }
+        }
+
+        function closeEdit() {
+            document.getElementById('edit-panel').classList.remove('show');
+        }
+
+        function saveEdit() {
+            obtained = [...tempObtained];
+            localStorage.setItem('zenithAllProgress', JSON.stringify(obtained));
+            renderAllItems();
+            updateUI();
+            renderRecipe();
+            closeEdit();
+            showToast('进度已保存');
+        }
+
+        function clearAll() {
+            tempObtained = [];
+            document.querySelectorAll('.edit-checkbox').forEach(cb => cb.checked = false);
+        }
+
+        function updateUI() {
+            // Update cards
+            document.querySelectorAll('.item-card').forEach(card => {
+                const id = parseInt(card.querySelector('.item-id').textContent.replace('ID: ', ''));
+                card.classList.toggle('obtained', obtained.includes(id));
+            });
+
+            // Progress bar
+            const count = obtained.filter(id => recipeItems.some(r => r.id === id)).length;
+            const pct = Math.round((count / 9) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-bar').textContent = `${count}/9`;
+
+            // Phase status
+            const counts = {
+                1: obtained.filter(id => items.some(i => i.phase === 1 && i.id === id)).length,
+                2: obtained.filter(id => items.some(i => i.phase === 2 && i.id === id)).length,
+                3: obtained.filter(id => items.some(i => i.phase === 3 && i.id === id)).length,
+                5: obtained.filter(id => items.some(i => i.phase === 5 && i.id === id)).length
+            };
+
+            document.getElementById('status-1').textContent = `${counts[1]}/6`;
+            document.getElementById('status-1').className = `phase-status ${counts[1] === 6 ? 'done' : ''}`;
+
+            document.getElementById('status-2').textContent = `${counts[2]}/4`;
+            document.getElementById('status-2').className = `phase-status ${counts[2] === 4 ? 'done' : ''}`;
+
+            document.getElementById('status-3').textContent = `${counts[3]}/3`;
+            document.getElementById('status-3').className = `phase-status ${counts[3] === 3 ? 'done' : ''}`;
+
+            document.getElementById('status-5').textContent = `${counts[5]}/2`;
+            document.getElementById('status-5').className = `phase-status ${counts[5] === 2 ? 'done' : ''}`;
+
+            // Completion
+            if (count === 9) {
+                document.getElementById('completion').classList.add('show');
+            } else {
+                document.getElementById('completion').classList.remove('show');
+            }
+        }
+
+        function renderRecipe() {
+            const list = document.getElementById('recipe-list');
+            list.innerHTML = recipeItems.map(r => {
+                const isObtained = obtained.includes(r.id);
+                return `<div class="recipe-item ${isObtained ? 'obtained' : ''}">${r.name}</div>`;
+            }).join('');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
